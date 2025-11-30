@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Trekking Route Recommendation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Trekking Route Recommendation System</h1>
+        <form method="POST">
+            <label for="season">Season:</label>
+            <select name="season" required>
+                <option>spring</option>
+                <option>summer</option>
+                <option>autumn</option>
+                <option>winter</option>
+            </select>
+
+            <label for="oxygen_used">Oxygen Used?</label>
+            <select name="oxygen_used" required>
+                <option>yes</option>
+                <option>no</option>
+            </select>
+
+            <label for="members">Group Size:</label>
+            <select name="members" required>
+                <option>very small</option>
+                <option>small</option>
+                <option>medium</option>
+                <option>large</option>
+            </select>
+
+            <label for="altitude">Altitude:</label>
+            <select name="altitude" required>
+                <option>low</option>
+                <option>medium</option>
+                <option>high</option>
+            </select>
+
+            <button type="submit">Get Recommendations</button>
+        </form>
+
+        {% if results %}
+            {% if results.error %}
+                <p class="error">{{ results.error }}</p>
+            {% else %}
+                <h2>Top Recommendation:</h2>
+                <p>{{ results.top1 }}</p>
+
+                <h2>Top 5 Recommendations:</h2>
+                <ul>
+                    {% for trek in results.top5 %}
+                        <li>{{ trek }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        {% endif %}
+    </div>
+</body>
+</html>
